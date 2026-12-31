@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1b2a6b" />
+  <title>3-en-1 — Menu principal</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="stage">
+    <main class="phone" aria-label="Menu principal du jeu 3-en-1">
+
+      <!-- Barre supérieure -->
+      <header class="topbar">
+        <div class="player">
+          <div class="avatar" aria-hidden="true">
+            <svg viewBox="0 0 48 48" class="avatar_mob"><ellipse cx="24" cy="26" rx="15" ry="14"/><circle cx="19" cy="24" r="2.4" fill="#fff"/><circle cx="29" cy="24" r="2.4" fill="#fff"/><circle cx="19" cy="24" r="1.2" fill="#223"/><circle cx="29" cy="24" r="1.2" fill="#223"/><path d="M19 31c3 2.5 7 2.5 10 0" stroke="#223" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          </div>
+          <div class="player_info">
+            <strong>Joueur 1</strong>
+            <span>Niveau 5</span>
+            <div class="xp_bar" aria-label="Expérience"><i style="width:62%"></i></div>
+          </div>
+        </div>
+        <div class="top_actions">
+          <div class="gems_pill" title="Tes gemmes">
+            <svg viewBox="0 0 24 24" class="icon gem_icon"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20M12 21L8.5 9 12 3l3.5 6L12 21" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.1"/></svg>
+            <span id="gemCount">1 250</span>
+            <button class="gem_plus" id="gemPlusBtn" aria-label="Gagner des gemmes">+</button>
+          </div>
+          <button class="icon_btn" id="soundBtn" aria-label="Activer ou couper le son">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none"/><path id="soundWaves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          </button>
+          <button class="icon_btn" id="settingsBtn" aria-label="Paramètres">
+            <svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Logo -->
+      <section class="logo_block">
+        <h1 class="logo">3<span>-EN-</span>1</h1>
+        <div class="badges">
+          <span class="badge">Mob Control 3D</span>
+          <span class="badge badge_alt">Match-3</span>
+          <span class="badge badge_alt2">Mahjong</span>
+        </div>
+      </section>
+
+      <!-- Arène face à face -->
+      <section class="hero" aria-label="Tes mobs face à face">
+        <div class="cloud c1"></div><div class="cloud c2"></div>
+        <div class="sun"></div>
+        <div class="arena_ground"></div>
+
+        <div class="mob mob_left bob">
+          <svg viewBox="0 0 120 120" class="mob_svg">
+            <path d="M28 96c-4 8 2 14 10 12l10-2v-10H28zM72 96c4 8-2 14-10 12l-10-2v-10h20z" fill="#274bdb"/>
+            <rect x="34" y="28" width="52" height="62" rx="24" fill="#4f83ff"/>
+            <path d="M34 58h52l-4 22H38l-4-22z" fill="#ff5252"/>
+            <path d="M46 62h28M60 58v22" stroke="#b71c1c" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="50" cy="44" r="5" fill="#fff"/><circle cx="70" cy="44" r="5" fill="#fff"/>
+            <circle cx="51" cy="45" r="2.4" fill="#17203f"/><circle cx="71" cy="45" r="2.4" fill="#17203f"/>
+            <path d="M52 53q8 6 16 0" stroke="#17203f" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M34 66 20 78M86 66l14 4" stroke="#4f83ff" stroke-width="10" stroke-linecap="round"/>
+          </svg>
+          <span class="mob_tag">Puissance</span>
+        </div>
+
+        <div class="vs_badge">VS</div>
+
+        <div class="mob mob_right bob delay">
+          <svg viewBox="0 0 120 120" class="mob_svg">
+            <path d="M28 96c-4 8 2 14 10 12l10-2v-10H28zM72 96c4 8-2 14-10 12l-10-2v-10h20z" fill="#1e7d46"/>
+            <rect x="34" y="28" width="52" height="62" rx="24" fill="#35c46a"/>
+            <path d="M36 78h48l-3 14H39l-3-14z" fill="#ffb020"/>
+            <path d="M52 82v10M68 82v10" stroke="#8a5a00" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="50" cy="44" r="5" fill="#fff"/><circle cx="70" cy="44" r="5" fill="#fff"/>
+            <circle cx="51" cy="45" r="2.4" fill="#17203f"/><circle cx="71" cy="45" r="2.4" fill="#17203f"/>
+            <path d="M52 53q8 6 16 0" stroke="#17203f" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M34 66 20 78M86 66l14 4" stroke="#35c46a" stroke-width="10" stroke-linecap="round"/>
+          </svg>
+          <span class="mob_tag">Vitesse</span>
+        </div>
+      </section>
+
+      <!-- Bouton jouer -->
+      <button class="play_btn" id="playBtn">
+        <svg viewBox="0 0 24 24" class="icon play_icon"><path d="M7 4.5v15l13-7.5-13-7.5z" fill="currentColor" stroke="none"/></svg>
+        <span>JOUER</span>
+        <small>Face à face</small>
+      </button>
+
+      <!-- Modes -->
+      <section class="mode_row">
+        <button class="mode_card" data-open="modeSheet">
+          <span class="mode_icon solo_icon"><svg viewBox="0 0 24 24" class="icon"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M12 4h4"/><circle cx="9.5" cy="13.5" r="1.2" fill="#fff" stroke="none"/><circle cx="14.5" cy="13.5" r="1.2" fill="#fff" stroke="none"/></svg></span>
+          <strong>Solo</strong><small>Contre l'IA</small>
+        </button>
+        <button class="mode_card wifi_card" data-open="modeSheet" data-tab="wifi">
+          <span class="mode_icon wifi_icon"><svg viewBox="0 0 24 24" class="icon"><path d="M5 10a10 10 0 0 1 14 0M8 13.5a6 6 0 0 1 8 0"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor" stroke="none"/></svg></span>
+          <strong>Wi-Fi Direct</strong><small>2 joueurs, en local</small>
+          <span class="wifi_dot"></span>
+        </button>
+      </section>
+
+      <!-- Boutique / Mobs -->
+      <section class="grid_row">
+        <button class="big_card shop_card" data-open="boutiqueSheet">
+          <span class="card_icon"><svg viewBox="0 0 24 24" class="icon"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg></span>
+          <span><strong>Boutique</strong><small>Équipe tes mobs en gemmes</small></span>
+          <span class="card_arrow">›</span>
+        </button>
+        <button class="big_card team_card" data-open="mobsSheet">
+          <span class="card_icon"><svg viewBox="0 0 24 24" class="icon"><circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="9" r="3"/><path d="M3 19c0-3 2.5-5 5-5s5 2 5 5M13.5 14.3c2.8-.3 5.5 1.6 5.5 4.7"/></svg></span>
+          <span><strong>Mes Mobs</strong><small>3 mobs prêts au combat</small></span>
+          <span class="card_arrow">›</span>
+        </button>
+      </section>
+
+      <!-- Mini-jeux -->
+      <section class="minigames">
+        <div class="section_title"><h2>Mini-jeux</h2><span>Gagne des gemmes</span></div>
+        <div class="mini_row">
+          <button class="mini_card match3" data-soon="Match-3 — Étape 2 du cahier des charges">
+            <span class="mini_visual grid_visual"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span><strong>Match-3</strong><small>Aligne 3 et gagne</small></span>
+            <span class="reward"><svg viewBox="0 0 24 24" class="icon mini_gem"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/></svg>+50</span>
+          </button>
+          <button class="mini_card mahjong" data-soon="Mahjong — Étape 4 du cahier des charges">
+            <span class="mini_visual tiles_visual"><i>中</i><i>東</i><i>發</i></span>
+            <span><strong>Mahjong</strong><small>Retire les paires</small></span>
+            <span class="reward"><svg viewBox="0 0 24 24" class="icon mini_gem"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/></svg>+80</span>
+          </button>
+        </div>
+      </section>
+
+      <footer class="offline_note">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        100 % hors ligne sur Android — Wi-Fi Direct sans serveur
+      </footer>
+    </main>
+  </div>
+
+  <!-- Fond assombri -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Feuille : modes -->
+  <section class="sheet" id="modeSheet" aria-hidden="true">
+    <div class="sheet_handle"></div>
+    <h3>Choisir un combat</h3>
+    <p class="sheet_sub">Face à face — tes mobs équipés contre l'adversaire.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab-btn="solo">Solo</button>
+      <button class="tab" data-tab-btn="wifi">Wi-Fi Direct</button>
+    </div>
+    <div class="tab_panel active" data-panel="solo">
+      <div class="panel_card">
+        <strong>Mode Solo</strong>
+        <p>Entraîne tes mobs contre l'IA de l'appareil, sans connexion.</p>
+        <button class="cta_btn" data-soon="Le plateau de combat arrive à l'Étape 1">Commencer le combat</button>
+      </div>
+    </div>
+    <div class="tab_panel" data-panel="wifi">
+      <div class="panel_card">
+        <strong>Multijoueur en Wi-Fi Direct</strong>
+        <p>Les deux téléphones sur le même réseau local, sans internet ni serveur. Aperçu du menu — la connexion arrive à l'Étape 5.</p>
+        <button class="cta_btn" id="createWifiBtn">Créer une partie</button>
+        <div class="join_row">
+          <input id="joinCode" inputmode="numeric" maxlength="4" placeholder="Code à 4 chiffres" aria-label="Code de partie à 4 chiffres" />
+          <button class="secondary_btn" id="joinWifiBtn">Rejoindre</button>
+        </div>
+        <p class="wifi_status" id="wifiStatus"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feuille : boutique -->
+  <section class="sheet" id="boutiqueSheet" aria-hidden="true">
+    <div class="sheet_handle"></div>
+    <h3>Boutique des mobs</h3>
+    <p class="sheet_sub">Dépense tes gemmes pour améliorer tes mobs. Aperçu — boutique complète à l'Étape 3.</p>
+    <div class="equip_list">
+      <article class="equip"><span class="equip_icon vest">V</span><div><strong>Veste</strong><small>+ Puissance</small></div><span class="price">200</span></article>
+      <article class="equip"><span class="equip_icon pants">P</span><div><strong>Pantalon</strong><small>+ Vitesse de déplacement</small></div><span class="price">200</span></article>
+      <article class="equip"><span class="equip_icon armor">G</span><div><strong>Gilet</strong><small>+ PV</small></div><span class="price">250</span></article>
+      <article class="equip"><span class="equip_icon potion">✦</span><div><strong>Potion d'évolution</strong><small>Mob adulte, plus endurant</small></div><span class="price">500</span></article>
+    </div>
+  </section>
+
+  <!-- Feuille : mes mobs -->
+  <section class="sheet" id="mobsSheet" aria-hidden="true">
+    <div class="sheet_handle"></div>
+    <h3>Mes Mobs</h3>
+    <p class="sheet_sub">Ton équipe actuelle, avant les améliorations de la boutique.</p>
+    <div class="team_list">
+      <article class="team_mob"><span class="dot blue"></span><div><strong>Bibo</strong><small>Puissance</small><div class="stat"><i style="width:78%"></i></div></div><b>78</b></article>
+      <article class="team_mob"><span class="dot green"></span><div><strong>Tiko</strong><small>Vitesse</small><div class="stat"><i style="width:64%"></i></div></div><b>64</b></article>
+      <article class="team_mob"><span class="dot orange"></span><div><strong>Momo</strong><small>Endurance</small><div class="stat"><i style="width:52%"></i></div></div><b>52</b></article>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
