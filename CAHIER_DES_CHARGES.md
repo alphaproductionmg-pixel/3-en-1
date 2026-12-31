@@ -56,7 +56,12 @@
 5. Multijoueur Wi-Fi direct face à face
 6. APK Android indépendante et hors ligne, tests sur vrais téléphones, optimisation
 
-## 8. En attente
+## 8. Règle de mise à jour GitHub (décidée le 29/12/2026)
+
+- À **chaque modification validée et testée** : commit + push sur la branche de travail, puis pull request **fusionnée vers `main`** dans la foulée, pour que GitHub (branche `main`) soit toujours à jour.
+- Le site de test Vercel est ensuite redéployé sur la même adresse.
+
+## 9. En attente
 
 - Maquette des écrans créée par l'utilisateur (à envoyer)
 - Top de l'utilisateur avant de commencer à coder
