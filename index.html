@@ -131,10 +131,10 @@
             <span><strong>Match-3</strong><small>Aligne 3 et gagne</small></span>
             <span class="reward"><svg viewBox="0 0 24 24" class="icon mini_gem"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/></svg>+50</span>
           </button>
-          <button class="mini_card mahjong" data-soon="Mahjong — Étape 4 du cahier des charges">
+          <button type="button" class="mini_card mahjong" id="mahjongCard">
             <span class="mini_visual tiles_visual"><i>中</i><i>東</i><i>發</i></span>
-            <span><strong>Mahjong</strong><small>Retire les paires</small></span>
-            <span class="reward"><svg viewBox="0 0 24 24" class="icon mini_gem"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/></svg>+80</span>
+            <span><strong>Mahjong</strong><small>Libère les paires de tuiles</small></span>
+            <span class="reward"><svg viewBox="0 0 24 24" class="icon mini_gem"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/></svg>+90</span>
           </button>
         </div>
       </section>
@@ -192,6 +192,57 @@
         <strong id="m3Reward" class="m3_reward">+0 gemme</strong>
         <button id="m3Collect" class="cta_btn">Collecter et revenir au menu</button>
         <button id="m3Replay" class="secondary_btn m3_replay_btn">Rejouer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Écran Mahjong -->
+  <section id="mahjongScreen" class="mahjong_screen" aria-hidden="true" aria-label="Mini-jeu Mahjong">
+    <header class="m3_top">
+      <button type="button" id="mjBack" class="icon_btn m3_back" aria-label="Retour au menu">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M14 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="m3_title">
+        <h2>Mahjong</h2>
+        <p>Libère les paires pour gagner des gemmes</p>
+      </div>
+      <div class="gems_pill m3_gems" title="Gemmes gagnées dans cette partie">
+        <svg viewBox="0 0 24 24" class="icon gem_icon"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/></svg>
+        <span id="mjPotentialGems">0</span>
+      </div>
+    </header>
+
+    <div class="m3_hud">
+      <div class="m3_stat"><span>Paires</span><strong id="mjPairs">0/35</strong></div>
+      <div class="m3_progress_wrap">
+        <div class="m3_progress"><i id="mjProgressBar"></i></div>
+        <small id="mjTilesLeft">70 tuiles restantes</small>
+      </div>
+      <div class="m3_stat"><span>Temps</span><strong id="mjTime">0:00</strong></div>
+    </div>
+
+    <div class="mj_board_wrap">
+      <div id="mjBoard" class="mj_board" aria-label="Plateau de Mahjong"></div>
+    </div>
+
+    <div class="mj_actions">
+      <button type="button" id="mjHint" class="secondary_btn m3_action_btn">Indice</button>
+      <button type="button" id="mjUndo" class="secondary_btn m3_action_btn">Annuler</button>
+      <button type="button" id="mjShuffle" class="secondary_btn m3_action_btn">Mélanger (<span id="mjShuffleCount">3</span>)</button>
+      <button type="button" id="mjRestart" class="secondary_btn m3_action_btn">Recommencer</button>
+    </div>
+    <p class="m3_tip">Une tuile est libre quand elle n'a rien au-dessus et au moins un côté dégagé. Touche deux tuiles libres identiques pour les retirer.</p>
+
+    <div id="mjEnd" class="m3_end" hidden>
+      <div class="m3_end_card">
+        <div class="m3_end_gem">
+          <svg viewBox="0 0 24 24" class="icon"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20M12 21L8.5 9 12 3l3.5 6L12 21" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.1"/></svg>
+        </div>
+        <h3 id="mjEndTitle">Plateau libéré !</h3>
+        <p id="mjEndText"></p>
+        <strong id="mjReward" class="m3_reward">+0 gemme</strong>
+        <button type="button" id="mjCollect" class="cta_btn">Collecter et revenir au menu</button>
+        <button type="button" id="mjReplay" class="secondary_btn m3_replay_btn">Rejouer</button>
       </div>
     </div>
   </section>
@@ -260,5 +311,6 @@
   <script src="js/hero3d.js?v=2"></script>
   <script src="js/app.js?v=2"></script>
   <script src="js/match3.js?v=2"></script>
+  <script src="js/mahjong.js?v=1"></script>
 </body>
 </html>
