@@ -37,8 +37,11 @@ Match-3 et Mahjong sont alignés (29/12/2026, tests automatisés 29/29 PASS).
 Prochaines étapes codées :
 
 - **Mob Control Plus** complet (composition d'armée, triangle d'avantage, Nid, minuteurs).
-- **Carte principale 3D** interactive dans ce dépôt (tactile 1 doigt, zoom 2 doigts sans rotation,
-  jour/nuit, herbe affichable/masquable) ou import des fichiers de référence s'ils existent ailleurs.
+- **Carte principale 3D** créée et intégrée à la page principale (écran « Carte principale »,
+  `js/carte3d.js`, ouvert par JOUER → Solo → Commencer le combat) : tactile 1 doigt dans le sens
+  du geste, zoom 2 doigts sans rotation, vue fixe, jour/nuit, herbe affichable/masquable,
+  route verticale, Nid central, escouades bleues/rouges, étang animé, montagnes et socle
+  de diorama. Mob Control Plus reste à construire **sur** cette carte.
 
 ---
 
@@ -204,8 +207,9 @@ Prochaines étapes codées :
 
 ### État de ces fichiers dans ce dépôt (au 29/12/2026)
 
-- `index.html` + `css/styles.css` + `js/` (`match3.js`, `mahjong.js`, `shop.js`, `hero3d.js`) :
-  menu, Match-3, Mahjong et boutique intégrés dans la même page.
+- `index.html` + `css/styles.css` + `js/` (`match3.js`, `mahjong.js`, `shop.js`, `hero3d.js`,
+  `carte3d.js`) : menu, Match-3, Mahjong, boutique et carte principale 3D intégrés dans la même page.
 - `vendor/three.min.js` : bibliothèque Three.js locale embarquée (fonctionne hors ligne).
-- Pages autonomes, `mob-control-core.js`, `carte-3d.html/.js` : à créer ou à importer
-  lors de l'étape d'alignement.
+- Pages autonomes et `mob-control-core.js` : à créer lors de l'étape Mob Control.
+  Les fichiers autonomes `carte-3d.html/.js` de référence sont remplacés par l'écran intégré
+  `js/carte3d.js`, qui applique les mêmes règles (section 2) et fonctionne hors ligne.

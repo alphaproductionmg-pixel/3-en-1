@@ -8,7 +8,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>3-en-1 — Menu principal</title>
-  <link rel="stylesheet" href="css/styles.css?v=3" />
+  <link rel="stylesheet" href="css/styles.css?v=4" />
 </head>
 <body>
   <div class="stage">
@@ -264,7 +264,7 @@
       <div class="panel_card">
         <strong>Mode Solo</strong>
         <p>Entraîne tes mobs contre l'IA de l'appareil, sans connexion.</p>
-        <button class="cta_btn" data-soon="Le plateau de combat arrive à l'Étape 1">Commencer le combat</button>
+        <button class="cta_btn" id="startBattleBtn">Commencer le combat</button>
       </div>
     </div>
     <div class="tab_panel" data-panel="wifi">
@@ -303,11 +303,43 @@
 
   <div class="toast" id="toast" role="status"></div>
 
+  <!-- Écran Carte principale 3D -->
+  <section id="carte3dScreen" class="carte3d_screen" aria-hidden="true" aria-label="Carte principale 3D">
+    <header class="m3_top carte3d_top">
+      <button id="carteBack" class="icon_btn m3_back" aria-label="Retour au menu">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M14 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="m3_title">
+        <h2>Carte principale</h2>
+        <p>Le terrain de 3-en-1 — explore-le au doigt</p>
+      </div>
+    </header>
+
+    <div id="carte3dWrap" class="carte3d_wrap">
+      <canvas id="carte3dCanvas" aria-label="Carte 3D interactive"></canvas>
+      <div id="carte3dFallback" class="carte3d_fallback" hidden>
+        <p>La carte 3D a besoin de WebGL.<br>Ouvre le jeu dans un navigateur récent ou sur Android pour l'explorer.</p>
+      </div>
+      <div class="carte3d_controls">
+        <button id="carteDayNight" class="carte3d_btn" aria-pressed="false">Nuit</button>
+        <button id="carteGrass" class="carte3d_btn" aria-pressed="true">Herbe</button>
+      </div>
+      <p class="carte3d_hint">1 doigt : déplace la carte • 2 doigts : zoom</p>
+    </div>
+
+    <div class="carte3d_legend">
+      <span class="carte3d_chip"><i class="carte3d_dot" style="background:#3b82f6"></i>Escouade bleue</span>
+      <span class="carte3d_chip"><i class="carte3d_dot" style="background:#ef4444"></i>Escouade rouge</span>
+      <span class="carte3d_chip"><i class="carte3d_dot" style="background:#f2b63d"></i>Le Nid, au centre</span>
+    </div>
+  </section>
+
   <script src="vendor/three.min.js?v=1"></script>
   <script src="js/hero3d.js?v=2"></script>
   <script src="js/app.js?v=2"></script>
   <script src="js/match3.js?v=3"></script>
   <script src="js/mahjong.js?v=2"></script>
   <script src="js/shop.js?v=1"></script>
+  <script src="js/carte3d.js?v=1"></script>
 </body>
 </html>
