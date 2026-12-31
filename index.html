@@ -284,25 +284,20 @@
   <section class="sheet" id="boutiqueSheet" aria-hidden="true">
     <div class="sheet_handle"></div>
     <h3>Boutique des mobs</h3>
-    <p class="sheet_sub">Dépense tes gemmes pour améliorer tes mobs. Aperçu — boutique complète à l'Étape 3.</p>
-    <div class="equip_list">
-      <article class="equip"><span class="equip_icon vest">V</span><div><strong>Veste</strong><small>+ Puissance</small></div><span class="price">200</span></article>
-      <article class="equip"><span class="equip_icon pants">P</span><div><strong>Pantalon</strong><small>+ Vitesse de déplacement</small></div><span class="price">200</span></article>
-      <article class="equip"><span class="equip_icon armor">G</span><div><strong>Gilet</strong><small>+ PV</small></div><span class="price">250</span></article>
-      <article class="equip"><span class="equip_icon potion">✦</span><div><strong>Potion d'évolution</strong><small>Mob adulte, plus endurant</small></div><span class="price">500</span></article>
+    <p class="sheet_sub">Dépense tes gemmes pour acheter des équipements, puis équipe-les à tes mobs dans « Mes Mobs ». Gagne des gemmes au Match-3 et au Mahjong !</p>
+    <div class="shop_balance">
+      <span>Ton solde</span>
+      <strong><svg viewBox="0 0 24 24" class="icon gem_icon"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/></svg><span id="shopGems">1 250</span></strong>
     </div>
+    <div class="equip_list" id="equipList"></div>
   </section>
 
   <!-- Feuille : mes mobs -->
   <section class="sheet" id="mobsSheet" aria-hidden="true">
     <div class="sheet_handle"></div>
     <h3>Mes Mobs</h3>
-    <p class="sheet_sub">Ton équipe actuelle, avant les améliorations de la boutique.</p>
-    <div class="team_list">
-      <article class="team_mob"><span class="dot blue"></span><div><strong>Bibo</strong><small>Puissance</small><div class="stat"><i style="width:78%"></i></div></div><b>78</b></article>
-      <article class="team_mob"><span class="dot green"></span><div><strong>Tiko</strong><small>Vitesse</small><div class="stat"><i style="width:64%"></i></div></div><b>64</b></article>
-      <article class="team_mob"><span class="dot orange"></span><div><strong>Momo</strong><small>Endurance</small><div class="stat"><i style="width:52%"></i></div></div><b>52</b></article>
-    </div>
+    <p class="sheet_sub">Équipe tes mobs avec les achats de la boutique : leurs statistiques changent immédiatement, et elles seront utilisées dans Mob Control.</p>
+    <div class="team_list" id="teamList"></div>
   </section>
 
   <div class="toast" id="toast" role="status"></div>
@@ -312,5 +307,6 @@
   <script src="js/app.js?v=2"></script>
   <script src="js/match3.js?v=2"></script>
   <script src="js/mahjong.js?v=1"></script>
+  <script src="js/shop.js?v=1"></script>
 </body>
 </html>
