@@ -1,11 +1,11 @@
-/* Match-3 — mini-jeu de 3-en-1.
-   Plateau 8x8, 15 coups, objectif de score, récompense en gemmes
-   ajoutée au compteur du menu (sauvegardé sur l'appareil). */
+/* Match-3 — mini-jeu de 3-en-1 (règles de référence : GAMEPLAY.md).
+   Plateau 8x8, 25 coups, objectif 2 500 points, 100 points par gemme
+   multipliés par la cascade, victoire = 120 gemmes + 5 par coup restant. */
 (function () {
   "use strict";
 
   var ROWS = 8, COLS = 8, TYPES = 6;
-  var START_MOVES = 15, TARGET = 1500, POINTS_PER_TILE = 60;
+  var START_MOVES = 25, TARGET = 2500, POINTS_PER_TILE = 100;
   var NAMES = ["rubis rouge", "saphir bleu", "émeraude verte", "topaze jaune", "améthyste violette", "ambre orange"];
 
   var screen = document.getElementById("match3Screen");
@@ -78,7 +78,8 @@
 
   /* --- HUD --- */
   function potentialGems() {
-    return Math.min(60, Math.floor(score / 50)) + (score >= TARGET ? 20 : 0);
+    /* Récompense officielle : 120 gemmes + 5 par coup restant, si l'objectif est atteint. */
+    return score >= TARGET ? 120 + 5 * moves : 0;
   }
   function updateHUD() {
     scoreEl.textContent = score;
@@ -473,7 +474,7 @@
     endTitle.textContent = won ? "Objectif atteint !" : "Partie terminée";
     endText.textContent = won
       ? "Bravo ! Tu as atteint " + TARGET + " points avec " + moves + " coup" + (moves > 1 ? "s" : "") + " restant" + (moves > 1 ? "s" : "") + "."
-      : "Tu as marqué " + score + " points sur " + TARGET + ". Voici des gemmes pour ton essai, tu feras mieux la prochaine fois !";
+      : "Tu as marqué " + score + " points sur " + TARGET + ". L'objectif n'est pas atteint : aucune gemme cette fois, réessaie !";
     rewardEl.textContent = "+" + rewardEarned + " gemme" + (rewardEarned > 1 ? "s" : "");
     endEl.hidden = false;
     if (won) { playWin(); vibrate([30, 60, 30, 60, 60]); }
@@ -600,6 +601,21 @@
   document.getElementById("m3Hint").addEventListener("click", function () {
     if (locked || ended) return;
     showHint();
+  });
+  document.getElementById("m3Shuffle").addEventListener("click", function () {
+    if (locked || ended) return;
+    var tk = token;
+    locked = true;
+    clearHint();
+    deselect();
+    showCombo("Mélange !");
+    playSwap();
+    shuffleBoard(tk).then(function () {
+      if (tk !== token) return;
+      locked = false;
+      showToast("Grille mélangée !");
+      scheduleHint(tk);
+    });
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && screen.classList.contains("open")) collectAndClose();

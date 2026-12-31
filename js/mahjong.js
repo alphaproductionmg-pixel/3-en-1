@@ -1,12 +1,14 @@
-/* Mahjong solitaire — mini-jeu de 3-en-1.
-   Tuiles empilées : une tuile est libre si rien n'est au-dessus d'elle
-   et si au moins un de ses grands côtés est dégagé. On retire les paires
-   de tuiles libres identiques. Le plateau est généré solvable. */
+/* Mahjong solitaire — mini-jeu de 3-en-1 (règles de référence : GAMEPLAY.md).
+   Pyramide de 24 tuiles, 6 symboles (4 tuiles par symbole), 12 paires à retirer.
+   Une tuile est libre si rien n'est au-dessus d'elle et si au moins un de ses
+   grands côtés est dégagé. Chaque paire rapporte 5 gemmes. Plateau solvable. */
 (function () {
   "use strict";
 
-  var MAX_COLS = 6, MAX_ROWS = 7;
-  var GEMS_PER_PAIR = 2, CLEAR_BONUS = 20, START_SHUFFLES = 3;
+  var MAX_COLS = 4, MAX_ROWS = 3;
+  var GEMS_PER_PAIR = 5, CLEAR_BONUS = 0, START_SHUFFLES = 3;
+  /* Les 6 symboles officiels : chacun apparaît 4 fois (2 paires). */
+  var REFERENCE_SYMBOLS = ["dragon-red", "dragon-green", "wind-est", "circles-1", "bamboo-1", "chars-1"];
   var CHINESE_NUM = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
 
   var screen = document.getElementById("mahjongScreen");
@@ -206,23 +208,28 @@
         list.push({ id: id++, x: x, y: y, z: z, face: null, el: null, removed: false, free: false });
       }
     }
-    layer(0, 0, 5, 0, 6); // 42
-    layer(1, 1, 4, 1, 5); // 20
-    layer(2, 2, 3, 2, 4); // 6
-    layer(3, 2, 3, 3, 3); // 2
-    return list; // 70 tuiles
+    layer(0, 0, 3, 0, 2); // 12
+    layer(1, 1, 2, 0, 2); // 6
+    layer(2, 1, 2, 1, 2); // 4
+    layer(3, 1, 2, 1, 1); // 2
+    return list; // 24 tuiles
   }
 
   function initialPairTypes() {
-    var types = ALL_FACES.map(function (f) { return f.id; });
-    types.push(ALL_FACES[Math.floor(Math.random() * ALL_FACES.length)].id);
-    return types; // 35 paires
+    /* 6 symboles × 2 paires = 12 paires (4 tuiles par symbole).
+       Défense : tout symbole inconnu est remplacé par un symbole valide. */
+    var types = [];
+    REFERENCE_SYMBOLS.forEach(function (fid) {
+      if (!FACE_BY_ID[fid]) fid = ALL_FACES[Math.floor(Math.random() * ALL_FACES.length)].id;
+      types.push(fid); types.push(fid);
+    });
+    return types;
   }
 
   /* --- Mise en page --- */
   function measureLayout() {
     var w = board.clientWidth || 358;
-    tileW = w * 0.155;
+    tileW = w * 0.20;
     tileH = tileW * 1.32;
     stepX = tileW * 1.01;
     stepY = tileH * 0.8;
