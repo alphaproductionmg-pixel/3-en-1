@@ -23,19 +23,19 @@
 Déjà en place dans ce dépôt et jouables en ligne (https://3-en-1.vercel.app) :
 
 - Menu principal avec arène 3D animée.
-- Match-3 prototype : 8×8, échange annulé sans alignement, cascades avec multiplicateur,
-  Indice, mélange automatique si plus aucun coup, gemmes collectées au compteur.
-  *Chiffres actuels du prototype : 15 coups, objectif 1 500 points, récompense max 80 gemmes.*
-- Mahjong prototype : tuiles libres (rien au-dessus, au moins un côté dégagé), paires retirées,
+- Match-3 **aligné sur les règles de référence** : 8×8, 25 coups, objectif 2 500 points,
+  100 points par gemme × cascade, victoire = 120 gemmes + 5 par coup restant,
+  boutons Indice / Mélanger / Recommencer, échange annulé sans alignement.
+- Mahjong **aligné sur les règles de référence** : pyramide de 24 tuiles,
+  6 symboles (4 tuiles par symbole), 12 paires à libérer, 5 gemmes par paire,
   Indice / Annuler / Mélanger, chrono, plateau solvable.
-  *Format actuel du prototype : 70 tuiles (34 faces), 2 gemmes par paire + bonus de fin.*
 - Boutique fonctionnelle : achat veste/pantalon/gilet/potion avec les gemmes gagnées,
   inventaire et équipements par mob (Bibo, Tiko, Momo) sauvegardés sur l'appareil,
   statistiques recalculées immédiatement.
 
-À aligner ensuite sur les règles de référence ci-dessous (prochaines étapes codées) :
+Match-3 et Mahjong sont alignés (29/12/2026, tests automatisés 29/29 PASS).
+Prochaines étapes codées :
 
-- Chiffres du Match-3 et format/récompenses du Mahjong selon la section 1.
 - **Mob Control Plus** complet (composition d'armée, triangle d'avantage, Nid, minuteurs).
 - **Carte principale 3D** interactive dans ce dépôt (tactile 1 doigt, zoom 2 doigts sans rotation,
   jour/nuit, herbe affichable/masquable) ou import des fichiers de référence s'ils existent ailleurs.
