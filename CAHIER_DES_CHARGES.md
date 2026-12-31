@@ -62,7 +62,7 @@
 
 - À **chaque modification validée et testée** : commit + push sur la branche de travail, puis pull request **fusionnée vers `main`** dans la foulée, pour que GitHub (branche `main`) soit toujours à jour.
 - Le site de test Vercel est ensuite redéployé sur la même adresse.
-- Le **gameplay et les décisions prises** sont consignés dans [`GAMEPLAY.md`](GAMEPLAY.md) : les règles du Google Doc de référence y sont reprises, avec l'état d'alignement du code actuel. Les chiffres Match-3 et le format Mahjong sont alignés sur les règles de référence (29/12/2026) ; Mob Control Plus et la carte principale 3D restent à construire.
+- Le **gameplay et les décisions prises** sont consignés dans [`GAMEPLAY.md`](GAMEPLAY.md) : les règles du Google Doc de référence y sont reprises, avec l'état d'alignement du code actuel. Les chiffres Match-3 et le format Mahjong sont alignés sur les règles de référence (29/12/2026), et la carte principale 3D interactive est créée (tactile 1 doigt, zoom 2 doigts sans rotation, jour/nuit, herbe) ; Mob Control Plus reste à construire sur cette carte.
 
 ## 9. En attente
 
