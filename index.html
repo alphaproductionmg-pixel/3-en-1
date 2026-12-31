@@ -4,8 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1b2a6b" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>3-en-1 — Menu principal</title>
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=3" />
 </head>
 <body>
   <div class="stage">
@@ -123,7 +126,7 @@
       <section class="minigames">
         <div class="section_title"><h2>Mini-jeux</h2><span>Gagne des gemmes</span></div>
         <div class="mini_row">
-          <button class="mini_card match3" id="match3Card">
+          <button type="button" class="mini_card match3" id="match3Card">
             <span class="mini_visual grid_visual"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span><strong>Match-3</strong><small>Aligne 3 et gagne</small></span>
             <span class="reward"><svg viewBox="0 0 24 24" class="icon mini_gem"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/></svg>+50</span>
@@ -253,8 +256,9 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="vendor/three.min.js"></script>
-  <script src="js/hero3d.js"></script>
-  <script src="js/app.js"></script>
+  <script src="vendor/three.min.js?v=1"></script>
+  <script src="js/hero3d.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
+  <script src="js/match3.js?v=2"></script>
 </body>
 </html>

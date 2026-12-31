@@ -560,11 +560,17 @@
     initAudio();
     screen.classList.add("open");
     screen.setAttribute("aria-hidden", "false");
+    if (window.location.hash !== "#match3") {
+      try { window.history.replaceState(null, "", "#match3"); } catch (e) { /* ignore */ }
+    }
     requestAnimationFrame(function () { newGame(); });
   }
   function closeScreen() {
     screen.classList.remove("open");
     screen.setAttribute("aria-hidden", "true");
+    if (window.location.hash === "#match3") {
+      try { window.history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) { /* ignore */ }
+    }
     token++;
     clearHint();
     locked = false;
@@ -572,6 +578,13 @@
 
   var card = document.getElementById("match3Card");
   if (card) card.addEventListener("click", openScreen);
+  window.openMatch3 = openScreen;
+  if (window.location.hash === "#match3") {
+    setTimeout(openScreen, 350);
+  }
+  window.addEventListener("hashchange", function () {
+    if (window.location.hash === "#match3" && !screen.classList.contains("open")) openScreen();
+  });
   document.getElementById("m3Back").addEventListener("click", collectAndClose);
   document.getElementById("m3Collect").addEventListener("click", collectAndClose);
   document.getElementById("m3Replay").addEventListener("click", function () {
