@@ -154,3 +154,60 @@ button:active{transform:scale(.97)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media (prefers-reduced-motion:reduce){.bob,.vs_badge,.wifi_dot{animation:none}}
+
+/* --- Écran Match-3 --- */
+.match3_screen{position:fixed;top:0;left:50%;width:min(430px,100%);height:100dvh;z-index:55;background:linear-gradient(180deg,#6ec6ff 0%,#bfeaff 42%,#dff7ff 62%,#a8e063 62.2%,#7ac74f 100%);transform:translate(-50%,103%);transition:transform .32s cubic-bezier(.2,.9,.3,1);pointer-events:none;overflow-y:auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;box-shadow:0 0 50px rgba(0,0,0,.4)}
+.match3_screen.open{transform:translate(-50%,0);pointer-events:auto}
+.m3_top{display:flex;align-items:center;gap:10px}
+.m3_back{flex:none}
+.m3_title{flex:1}
+.m3_title h2{margin:0;font-size:24px;color:var(--navy);text-shadow:0 2px 0 rgba(255,255,255,.6)}
+.m3_title p{margin:1px 0 0;font-size:12px;font-weight:800;color:#33617a}
+.m3_gems{font-size:15px}
+.m3_hud{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.9);border-radius:16px;padding:10px 14px;box-shadow:var(--shadow)}
+.m3_stat{text-align:center;flex:none}
+.m3_stat span{display:block;font-size:10.5px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#5a6796}
+.m3_stat strong{font-size:21px;line-height:1.1}
+.m3_stat strong.low{color:#e11d48;animation:pulse .7s infinite}
+.m3_progress_wrap{flex:1}
+.m3_progress{height:12px;border-radius:99px;background:#dde5ff;overflow:hidden;box-shadow:inset 0 2px 4px rgba(16,32,86,.15)}
+.m3_progress i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#2fbf71,#7ac74f,#ffb020);transition:width .35s ease}
+.m3_progress_wrap small{display:block;margin-top:3px;font-size:11px;font-weight:800;color:#5a6796;text-align:center}
+.m3_board_wrap{position:relative;width:min(100%,362px);margin:0 auto}
+.m3_board{position:relative;width:100%;aspect-ratio:1;background:rgba(23,32,63,.28);border-radius:18px;box-shadow:inset 0 4px 14px rgba(10,18,55,.4),0 12px 24px rgba(16,32,86,.25);touch-action:none;overflow:hidden}
+.m3-tile{position:absolute;top:0;left:0;width:var(--tile,44px);height:var(--tile,44px);padding:calc(var(--tile,44px)*.07);transition:transform .24s cubic-bezier(.3,.8,.3,1);will-change:transform;z-index:2}
+.m3-tile .shape{position:relative;display:block;width:100%;height:100%;transition:transform .15s;filter:drop-shadow(0 3px 2px rgba(10,18,55,.35))}
+.m3-tile .shape::after{content:"";position:absolute;top:14%;left:16%;width:26%;height:18%;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(-18deg)}
+.m3-tile.t0 .shape{background:linear-gradient(145deg,#ff8fa3,#e11d48);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.m3-tile.t1 .shape{background:linear-gradient(145deg,#7cc4ff,#2563eb);border-radius:50%}
+.m3-tile.t2 .shape{background:linear-gradient(145deg,#5eead4,#0d9488);clip-path:polygon(25% 2%,75% 2%,100% 50%,75% 98%,25% 98%,0 50%)}
+.m3-tile.t3 .shape{background:linear-gradient(145deg,#ffe066,#f59e0b);clip-path:polygon(50% 4%,100% 96%,0 96%)}
+.m3-tile.t4 .shape{background:linear-gradient(145deg,#d8b4fe,#9333ea);clip-path:polygon(50% 0,62% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,38% 35%)}
+.m3-tile.t5 .shape{background:linear-gradient(145deg,#fdba74,#ea580c);border-radius:24%}
+.m3-tile.selected{z-index:3}
+.m3-tile.selected .shape{transform:scale(1.16);filter:brightness(1.18) drop-shadow(0 0 7px #fff)}
+.m3-tile.hint .shape{animation:m3hint .45s ease-in-out infinite alternate}
+@keyframes m3hint{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.18);filter:brightness(1.3) drop-shadow(0 0 7px #fff)}}
+.m3-tile.matched .shape{animation:m3pop .22s ease-in forwards}
+@keyframes m3pop{35%{transform:scale(1.3) rotate(8deg);opacity:1}100%{transform:scale(.1) rotate(30deg);opacity:0}}
+.m3-tile.shake .shape{animation:m3shake .18s ease-in-out}
+@keyframes m3shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.m3_gain{position:absolute;z-index:5;font-weight:900;font-size:20px;color:#fff;text-shadow:0 2px 0 #c65a08,0 4px 8px rgba(16,32,86,.5);pointer-events:none;animation:m3rise .8s ease-out forwards;transform:translate(-50%,-50%)}
+@keyframes m3rise{to{transform:translate(-50%,-160%);opacity:0}}
+.m3_combo{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.6);margin:0;font-size:32px;font-weight:900;color:#ffe95e;text-shadow:0 3px 0 #c65a08,0 6px 14px rgba(16,32,86,.55);opacity:0;pointer-events:none;z-index:6;white-space:nowrap}
+.m3_combo.show{animation:m3combo .9s ease-out forwards}
+@keyframes m3combo{20%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}45%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
+.m3_actions{display:flex;gap:10px;width:min(100%,362px);margin:0 auto}
+.m3_action_btn{flex:1;padding:12px}
+.m3_tip{margin:0 auto;width:min(100%,362px);text-align:center;font-size:12.5px;font-weight:700;color:#14532d;background:rgba(255,255,255,.75);border-radius:12px;padding:8px 12px;line-height:1.45}
+.m3_end{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(430px,100%);height:100dvh;display:grid;place-items:center;background:rgba(10,18,55,.55);padding:20px;z-index:10}
+.m3_end[hidden]{display:none}
+.m3_end_card{background:#fff;border-radius:24px;padding:24px 20px;text-align:center;box-shadow:0 24px 50px rgba(0,0,0,.4);width:100%;max-width:320px;animation:m3popin .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes m3popin{from{transform:scale(.7);opacity:0}}
+.m3_end_gem{width:58px;height:58px;margin:0 auto 8px;border-radius:50%;background:linear-gradient(145deg,#38e1ff,#2563eb);display:grid;place-items:center;color:#fff;box-shadow:0 8px 16px rgba(37,99,235,.4)}
+.m3_end_gem .icon{width:30px;height:30px;fill:#38e1ff;stroke:#0b4f6c}
+.m3_end_card h3{margin:0 0 6px;font-size:23px}
+.m3_end_card p{margin:0 0 4px;color:#5a6796;font-size:13.5px;font-weight:600;line-height:1.5}
+.m3_reward{display:block;font-size:27px;font-weight:900;color:#e05e1f;margin:8px 0 16px}
+.m3_replay_btn{width:100%;margin-top:9px;padding:12px}
+@media (prefers-reduced-motion:reduce){.m3-tile{transition-duration:.05s}.m3-tile.hint .shape,.m3_stat strong.low{animation:none}}

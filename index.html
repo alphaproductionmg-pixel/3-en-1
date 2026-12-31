@@ -123,7 +123,7 @@
       <section class="minigames">
         <div class="section_title"><h2>Mini-jeux</h2><span>Gagne des gemmes</span></div>
         <div class="mini_row">
-          <button class="mini_card match3" data-soon="Match-3 — Étape 2 du cahier des charges">
+          <button class="mini_card match3" id="match3Card">
             <span class="mini_visual grid_visual"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span><strong>Match-3</strong><small>Aligne 3 et gagne</small></span>
             <span class="reward"><svg viewBox="0 0 24 24" class="icon mini_gem"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/></svg>+50</span>
@@ -142,6 +142,56 @@
       </footer>
     </main>
   </div>
+
+  <!-- Écran Match-3 -->
+  <section id="match3Screen" class="match3_screen" aria-hidden="true" aria-label="Mini-jeu Match-3">
+    <header class="m3_top">
+      <button id="m3Back" class="icon_btn m3_back" aria-label="Retour au menu">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M14 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="m3_title">
+        <h2>Match-3</h2>
+        <p>Atteins l'objectif, gagne des gemmes</p>
+      </div>
+      <div class="gems_pill m3_gems" title="Gemmes que tu peux gagner dans cette partie">
+        <svg viewBox="0 0 24 24" class="icon gem_icon"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/></svg>
+        <span id="m3PotentialGems">0</span>
+      </div>
+    </header>
+
+    <div class="m3_hud">
+      <div class="m3_stat"><span>Score</span><strong id="m3Score">0</strong></div>
+      <div class="m3_progress_wrap">
+        <div class="m3_progress"><i id="m3ProgressBar"></i></div>
+        <small>Objectif <b id="m3Target">1500</b></small>
+      </div>
+      <div class="m3_stat"><span>Coups</span><strong id="m3Moves">15</strong></div>
+    </div>
+
+    <div class="m3_board_wrap">
+      <div id="m3Board" class="m3_board" aria-label="Plateau de jeu Match-3"></div>
+      <p id="m3Combo" class="m3_combo"></p>
+    </div>
+
+    <div class="m3_actions">
+      <button id="m3Hint" class="secondary_btn m3_action_btn">Indice</button>
+      <button id="m3Restart" class="secondary_btn m3_action_btn">Recommencer</button>
+    </div>
+    <p class="m3_tip">Touche une tuile, puis une tuile voisine — ou glisse une tuile pour l'échanger. Aligne 3 formes identiques !</p>
+
+    <div id="m3End" class="m3_end" hidden>
+      <div class="m3_end_card">
+        <div class="m3_end_gem">
+          <svg viewBox="0 0 24 24" class="icon"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20M12 21L8.5 9 12 3l3.5 6L12 21" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.1"/></svg>
+        </div>
+        <h3 id="m3EndTitle">Objectif atteint !</h3>
+        <p id="m3EndText"></p>
+        <strong id="m3Reward" class="m3_reward">+0 gemme</strong>
+        <button id="m3Collect" class="cta_btn">Collecter et revenir au menu</button>
+        <button id="m3Replay" class="secondary_btn m3_replay_btn">Rejouer</button>
+      </div>
+    </div>
+  </section>
 
   <!-- Fond assombri -->
   <div class="backdrop" id="backdrop"></div>

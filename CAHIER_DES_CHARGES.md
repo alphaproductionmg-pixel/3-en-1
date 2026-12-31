@@ -50,7 +50,7 @@
 
 0. Cadrer le concept (ce document) + maquette des écrans
 1. Prototype Mob Control solo face à face, jouable et fluide
-2. Mini-jeu Match-3 + gain de gemmes
+2. Mini-jeu Match-3 + gain de gemmes — prototype web fait (plateau 8x8, 15 coups, objectif 1500 points, gemmes collectées au compteur du menu)
 3. Boutique d'équipements (veste, pantalon, gilet, potion) + sauvegarde locale
 4. Mini-jeu Mahjong solo
 5. Multijoueur Wi-Fi direct face à face
