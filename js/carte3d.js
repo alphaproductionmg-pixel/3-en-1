@@ -368,7 +368,11 @@
         var a = ga.index ? ga.toNonIndexed() : ga;
         var b = gb.index ? gb.toNonIndexed() : gb;
         function cat(attr) {
-          return Float32Array.from(a.attributes[attr].array.concat(b.attributes[attr].array));
+          var aa = a.attributes[attr].array, bb = b.attributes[attr].array;
+          var out = new Float32Array(aa.length + bb.length);
+          out.set(aa, 0);
+          out.set(bb, aa.length);
+          return out;
         }
         var geo = new THREE.BufferGeometry();
         geo.setAttribute("position", new THREE.BufferAttribute(cat("position"), 3));
@@ -510,10 +514,15 @@
       fallbackEl.hidden = true;
     } catch (err) {
       webglOK = false;
-      showFallback();
+      if (window.console && console.error) console.error("Carte 3D :", err);
+      showFallback(err);
     }
   }
-  function showFallback() { fallbackEl.hidden = false; }
+  function showFallback(err) {
+    fallbackEl.hidden = false;
+    var detail = fallbackEl.querySelector(".carte3d_fallback_detail");
+    if (detail && err && err.message) detail.textContent = err.message;
+  }
 
   /* --- Jour / nuit --- */
   function applyEnvironment() {
