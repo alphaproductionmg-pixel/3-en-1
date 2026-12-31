@@ -51,7 +51,7 @@
 0. Cadrer le concept (ce document) + maquette des écrans
 1. Prototype Mob Control solo face à face, jouable et fluide
 2. Mini-jeu Match-3 + gain de gemmes — prototype web fait (plateau 8x8, 15 coups, objectif 1500 points, gemmes collectées au compteur du menu)
-3. Boutique d'équipements (veste, pantalon, gilet, potion) + sauvegarde locale
+3. Boutique d'équipements (veste, pantalon, gilet, potion) + sauvegarde locale — prototype web fait (achat avec les gemmes des mini-jeux, inventaire, équiper/retirer par mob dans « Mes Mobs », stats recalculées, potion = évolution adulte, le tout sauvegardé sur l'appareil)
 4. Mini-jeu Mahjong solo — prototype web fait (70 tuiles empilées, plateau solvable, indice/annuler/mélanger, chrono, gemmes par paire)
 5. Multijoueur Wi-Fi direct face à face
 6. APK Android indépendante et hors ligne, tests sur vrais téléphones, optimisation

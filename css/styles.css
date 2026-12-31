@@ -249,3 +249,31 @@ button:active{transform:scale(.97)}
 .mj_actions .m3_action_btn{padding:11px}
 @media (prefers-reduced-motion:reduce){.mj-tile{transition-duration:.05s}.mj-tile.free:hover,.mj-tile.selected{transform:none}}
 #mjShuffle.is_ready{background:#ffb020;color:#17203f;animation:m3hint .5s ease-in-out infinite alternate}
+
+/* --- Boutique fonctionnelle --- */
+.shop_balance{display:flex;align-items:center;justify-content:space-between;background:#17203f;color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:12px}
+.shop_balance span{font-size:13px;font-weight:800;color:#b9c6ff}
+.shop_balance strong{display:flex;align-items:center;gap:6px;font-size:18px}
+.shop_balance strong span{color:#fff;font-size:18px}
+.buy_btn{flex:none;background:linear-gradient(180deg,#ffb020,#ff7a1a);color:#fff;font-weight:900;font-size:14px;border-radius:12px;padding:10px 14px;box-shadow:0 3px 0 #c65a08}
+.buy_btn:disabled{background:#c3cbdf;color:#5a6796;box-shadow:none;cursor:not-allowed}
+.owned_badge{display:inline-block;margin-top:2px;font-size:11px;font-weight:900;color:#12805c;background:#d9f8e8;border-radius:99px;padding:2px 8px}
+.team_mob2{background:#f4f7ff;border-radius:18px;padding:13px 14px}
+.mob_head{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.mob_head .dot{border-radius:50%}
+.mob_head div{flex:1}
+.mob_head strong{display:block;font-size:16px;line-height:1.1}
+.mob_head small{color:#5a6796;font-weight:800;font-size:12px}
+.adult_badge{background:#7b5cff;color:#fff;font-size:11px;font-weight:900;border-radius:99px;padding:4px 10px;box-shadow:0 3px 8px rgba(123,92,255,.4)}
+.stat_grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;margin-bottom:11px}
+.stat_row{display:grid;grid-template-columns:64px 1fr 26px;align-items:center;gap:7px}
+.stat_row small{font-size:11px;font-weight:900;color:#5a6796;text-transform:uppercase;letter-spacing:.3px}
+.stat_row .stat{margin-top:0}
+.stat_row b{font-size:13px;text-align:right}
+.equip_actions{display:flex;flex-wrap:wrap;gap:7px}
+.equip_btn{font-size:12.5px;font-weight:800;padding:8px 11px;border-radius:99px;background:#e8edf8;color:#5a6796;transition:transform .08s}
+.equip_btn:active{transform:scale(.96)}
+.equip_btn.can{background:#17203f;color:#fff}
+.equip_btn.potion_can{background:#7b5cff;color:#fff}
+.equip_btn.on{background:#2fbf71;color:#fff}
+.equip_btn:disabled{opacity:.6;cursor:not-allowed}
