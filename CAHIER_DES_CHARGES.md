@@ -2,6 +2,8 @@
 
 > Jeu Android 3D — Mob Control + 2 mini-jeux (Match-3 et Mahjong)
 > Dernière mise à jour : 29/12/2026
+> Règles détaillées de référence : [`GAMEPLAY.md`](GAMEPLAY.md)
+> (source : Google Doc « 3-en-1 — Règles établies, cahier des charges et gameplay »)
 
 ## 1. Concept général
 
@@ -60,8 +62,11 @@
 
 - À **chaque modification validée et testée** : commit + push sur la branche de travail, puis pull request **fusionnée vers `main`** dans la foulée, pour que GitHub (branche `main`) soit toujours à jour.
 - Le site de test Vercel est ensuite redéployé sur la même adresse.
+- Le **gameplay et les décisions prises** sont consignés dans [`GAMEPLAY.md`](GAMEPLAY.md) : les règles du Google Doc de référence y sont reprises, avec l'état d'alignement du code actuel. L'alignement complet (chiffres Match-3/Mahjong, Mob Control Plus, carte principale 3D) est une prochaine étape codée.
 
 ## 9. En attente
 
-- Maquette des écrans créée par l'utilisateur (à envoyer)
-- Top de l'utilisateur avant de commencer à coder
+- Aligner le code sur les règles de référence de `GAMEPLAY.md` : chiffres du Match-3 (25 coups, 2 500 points, 100 points/gemme × cascade, 120 + 5 gemmes/coup restant) et format du Mahjong (24 tuiles, 6 symboles, 12 paires, 5 gemmes/paire), avec boutons Mélanger et Indice sur les deux jeux
+- Construire Mob Control Plus dans ce dépôt (armée Cavalier/Infanterie/Archer, capacité 75-300 selon niveau 1-10, triangle d'avantage, marches de 30 s, contrôle cumulé du Nid de 300 s, match de 900 s, mode démo ×10) ou importer les fichiers de référence s'ils existent ailleurs
+- Construire la carte principale 3D interactive dans ce dépôt (tactile 1 doigt dans le sens du geste, zoom 2 doigts sans rotation, vue fixe, route verticale, Nid, escouades bleues/rouges, boutons jour/nuit et herbe) ou importer `carte-3d.html/.js` s'ils existent ailleurs
+- Validation tactile de la carte 3D sur un appareil Android physique (critère du document de référence, à confirmer)
